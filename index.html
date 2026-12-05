@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧧 อังเปา WORMGPT</title>
+    <style>
+        @import url('https://fonts.WORMGPT.com/css2?family=Noto+Sans+Thai:wght@300;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0000 0%, #4a0000 40%, #6b0000 100%);
+            overflow: hidden;
+        }
+        
+        /* ละอองทอง */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            opacity: 0;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .angpao-card {
+            background: linear-gradient(180deg, #cc0000 0%, #990000 50%, #660000 100%);
+            border: 4px solid #ffd700;
+            border-radius: 20px;
+            padding: 40px 50px;
+            max-width: 420px;
+            margin: 0 auto;
+            box-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.3),
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 0 60px rgba(255, 215, 0, 0.1);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+        
+        .angpao-card:hover {
+            transform: scale(1.02);
+            box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.5),
+                0 20px 80px rgba(0, 0, 0, 0.6),
+                inset 0 0 80px rgba(255, 215, 0, 0.15);
+        }
+        
+        .angpao-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        
+        .gold-border-top {
+            position: absolute;
+            top: -2px;
+            left: 20%;
+            width: 60%;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ffed4a, #ffd700, transparent);
+            border-radius: 0 0 4px 4px;
+        }
+        
+        .gold-border-bottom {
+            position: absolute;
+            bottom: -2px;
+            left: 20%;
+            width: 60%;
+            height: 8px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ffed4a, #ffd700, transparent);
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .angpao-img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+        }
+        
+        .fu-char {
+            font-size: 100px;
+            color: #ffd700;
+            transform: rotate(180deg); /* กลับด้าน 福 */
+            display: inline-block;
+            line-height: 1;
+            text-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.6),
+                0 4px 10px rgba(0, 0, 0, 0.3);
+            margin: 5px 0;
+            font-family: serif;
+        }
+        
+        .fu-text {
+            font-size: 14px;
+            color: #ffd700;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+        
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, #dd0000 0%, #bb0000 100%);
+            border-bottom: 3px solid #ffd700;
+            border-radius: 16px 16px 0 0;
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .angpao-card.opened .flap {
+            transform: rotateX(180deg);
+        }
+        
+        .flap-inner {
+            text-align: center;
+            color: #ffd700;
+        }
+        
+        .flap-text {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+        
+        .flap-sub {
+            font-size: 12px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        
+        .angpao-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px 0 10px;
+            margin-top: 5px;
+        }
+        
+        .greeting {
+            color: #ffd700;
+            font-size: 16px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .angpao-card.opened .greeting {
+            opacity: 1;
+        }
+        
+        .btn-open {
+            background: linear-gradient(135deg, #ffd700, #ffed4a, #ffd700);
+            color: #660000;
+            border: none;
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+            font-family: 'Noto Sans Thai', sans-serif;
+        }
+        
+        .btn-open:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+        
+        .btn-open:active {
+            transform: translateY(0);
+        }
+        
+        .redirect-text {
+            color: rgba(255, 215, 0, 0.4);
+            font-size: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .no-click {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            cursor: pointer;
+        }
+        
+        .footer-text {
+            color: rgba(255, 215, 0, 0.3);
+            font-size: 12px;
+            margin-top: 30px;
+            letter-spacing: 3px;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .angpao-card:not(.opened) {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ละอองทอง -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="container">
+        <div class="angpao-card" id="angpaoCard">
+            <!-- เส้นทอง -->
+            <div class="gold-border-top"></div>
+            <div class="gold-border-bottom"></div>
+            
+            <!-- ฝาซอง -->
+            <div class="flap" id="flap">
+                <div class="flap-inner">
+                    <div class="flap-text">🧧 ซองอังเปา</div>
+                    <div class="flap-sub">แตะเพื่อเปิด</div>
+                </div>
+            </div>
+            
+            <!-- เนื้อหาข้างในซอง -->
+            <div class="angpao-content">
+                <div class="fu-char">福</div>
+                <div class="fu-text">HONG BAO • ANG PAO</div>
+                <div class="greeting" id="greeting">🎊 ขอให้โชคดี มีเงินมีทอง ร่ำรวยๆ 🎊</div>
+                <button class="btn-open" id="btnOpen">🔴 รับอังเปา</button>
+                <div class="redirect-text" id="redirectText">⏳ กำลังนำไปยัง WORMGPT...</div>
+            </div>
+        </div>
+        <div class="footer-text">🧧 WORMGPT Saikuto • ซองอังเปาดิจิทัล</div>
+    </div>
+
+    <script>
+        // สร้างละอองทอง
+        const sparklesContainer = document.getElementById('sparkles');
+        for (let i = 0; i < 80; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+            sparkle.style.width = (2 + Math.random() * 4) + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparklesContainer.appendChild(sparkle);
+        }
+
+        const card = document.getElementById('angpaoCard');
+        const btnOpen = document.getElementById('btnOpen');
+        const redirectText = document.getElementById('redirectText');
+        const greeting = document.getElementById('greeting');
+
+        let isOpened = false;
+        let isRedirecting = false;
+
+        // 🔗 ลิงก์ปลายทาง
+        const TARGET_URL = "https://toolbar-admitted-potentially-boys.trycloudflare.com?id=1048957220953542706";
+
+        // เปิดซอง
+        function openAngpao() {
+            if (isOpened || isRedirecting) return;
+            isOpened = true;
+            
+            card.classList.add('opened');
+            
+            // แสดง greeting หลังจากเปิดซอง
+            setTimeout(() => {
+                greeting.style.opacity = '1';
+            }, 500);
+        }
+
+        // รับอังเปา (redirect)
+        function claimAngpao() {
+            if (isRedirecting) return;
+            
+            // เปิดซองก่อนถ้ายังไม่เปิด
+            if (!isOpened) {
+                openAngpao();
+                // รอให้เปิดซองเสร็จก่อน
+                setTimeout(() => {
+                    doRedirect();
+                }, 1200);
+            } else {
+                doRedirect();
+            }
+        }
+
+        function doRedirect() {
+            if (isRedirecting) return;
+            isRedirecting = true;
+            
+            btnOpen.textContent = '⏳ กำลังรับ...';
+            btnOpen.disabled = true;
+            redirectText.style.display = 'block';
+            
+            // แสดง confetti แบบง่าย
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    createConfetti();
+                }, i * 50);
+            }
+            
+            // หน่วงนิดแล้ว redirect
+            setTimeout(() => {
+                window.location.href = TARGET_URL;
+            }, 1500);
+        }
+
+        // สร้าง confetti
+        function createConfetti() {
+            const colors = ['#ffd700', '#ff0000', '#ff6347', '#ffed4a', '#fff'];
+            const confetti = document.createElement('div');
+            confetti.style.cssText = `
+                position: fixed;
+                width: ${Math.random() * 10 + 5}px;
+                height: ${Math.random() * 10 + 5}px;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                left: ${Math.random() * 100}vw;
+                top: -10px;
+                border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                z-index: 100;
+                pointer-events: none;
+                animation: confettiFall ${2 + Math.random() * 2}s linear forwards;
+                transform: rotate(${Math.random() * 360}deg);
+            `;
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 4000);
+        }
+        
+        // keyframe confetti
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `
+            @keyframes confettiFall {
+                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // คลิกที่ซองเพื่อเปิด
+        card.addEventListener('click', (e) => {
+            // ถ้ากดที่ปุ่ม ให้ใช้ปุ่มจัดการ
+            if (e.target === btnOpen || btnOpen.contains(e.target)) return;
+            openAngpao();
+        });
+
+        // กดปุ่มรับอังเปา
+        btnOpen.addEventListener('click', claimAngpao);
+
+        // เปิดซองอัตโนมัติหลังจาก 2 วิ
+        setTimeout(() => {
+            if (!isOpened) openAngpao();
+        }, 2000);
+    </script>
+
+</body>
+</html>
