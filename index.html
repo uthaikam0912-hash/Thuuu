@@ -2,412 +2,673 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧧 อังเปา WORMGPT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TrueMoney Gift</title>
     <style>
-        @import url('https://fonts.WORMGPT.com/css2?family=Noto+Sans+Thai:wght@300;700;900&display=swap');
+        @import url('https://fonts.WORMGPTcom/css2?family=Noto+Sans+Thai:wght@300;400;700;900&display=swap');
         
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Noto Sans Thai', sans-serif;
+            background: #f5f5f5;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #1a0000 0%, #4a0000 40%, #6b0000 100%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ===== Card ===== */
+        .gift-card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        /* ===== Header สีแดง ===== */
+        .gift-header {
+            background: linear-gradient(135deg, #E8352B 0%, #C62828 100%);
+            padding: 30px 30px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .gift-header::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: #fff;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .gift-icon {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .gift-title {
+            color: #FFD700;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .gift-subtitle {
+            color: rgba(255,255,255,0.85);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .amount-badge {
+            display: inline-block;
+            background: rgba(255,215,0,0.15);
+            border: 2px solid #FFD700;
+            color: #FFD700;
+            padding: 8px 30px;
+            border-radius: 30px;
+            font-size: 32px;
+            font-weight: 900;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
+        .amount-badge .currency {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        /* ===== Body ===== */
+        .gift-body {
+            padding: 30px 24px 24px;
+        }
+
+        .gift-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .gift-code-box {
+            background: #FFF8E1;
+            border: 2px dashed #FFD700;
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .gift-code-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: #C62828;
+            letter-spacing: 4px;
+            font-family: monospace;
+        }
+
+        .gift-copy-btn {
+            background: none;
+            border: none;
+            color: #E8352B;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .gift-copy-btn:active {
+            background: rgba(232,53,43,0.1);
+        }
+
+        .gift-info {
+            background: #FFF8E1;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .gift-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 14px;
+        }
+
+        .gift-info-row .label {
+            color: #888;
+        }
+
+        .gift-info-row .value {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .gift-info-row .value.highlight {
+            color: #E8352B;
+        }
+
+        /* ===== ปุ่มรับ ===== */
+        .btn-claim {
+            width: 100%;
+            background: linear-gradient(135deg, #E8352B 0%, #C62828 100%);
+            color: #fff;
+            border: none;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: 900;
+            border-radius: 14px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(232,53,43,0.3);
+            font-family: 'Noto Sans Thai', sans-serif;
+            position: relative;
             overflow: hidden;
         }
-        
-        /* ละอองทอง */
-        .sparkles {
+
+        .btn-claim:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232,53,43,0.4);
+        }
+
+        .btn-claim:active {
+            transform: translateY(0);
+        }
+
+        .btn-claim:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ปุ่มระหว่างกำลังโหลด */
+        .btn-claim.loading {
+            pointer-events: none;
+        }
+
+        .btn-text-default,
+        .btn-text-loading,
+        .btn-text-done {
+            transition: all 0.3s;
+        }
+
+        .btn-claim.loading .btn-text-default { display: none; }
+        .btn-claim.loading .btn-text-loading { display: inline; }
+        .btn-claim:not(.loading) .btn-text-loading { display: none; }
+        .btn-claim.done .btn-text-default,
+        .btn-claim.done .btn-text-loading { display: none; }
+        .btn-claim.done .btn-text-done { display: inline; }
+        .btn-claim:not(.done) .btn-text-done { display: none; }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== Footer ===== */
+        .gift-footer {
+            background: #FFF8E1;
+            padding: 16px 24px;
+            text-align: center;
+            border-top: 1px solid #FFE082;
+        }
+
+        .gift-footer-text {
+            color: #B8860B;
+            font-size: 13px;
+        }
+
+        .gift-footer-text small {
+            opacity: 0.7;
+        }
+
+        /* ===== Success Overlay ===== */
+        .success-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        
-        .sparkle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: gold;
-            border-radius: 50%;
-            animation: sparkle 3s infinite;
-            opacity: 0;
-        }
-        
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-        
-        .container {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 20px;
-        }
-        
-        .angpao-card {
-            background: linear-gradient(180deg, #cc0000 0%, #990000 50%, #660000 100%);
-            border: 4px solid #ffd700;
-            border-radius: 20px;
-            padding: 40px 50px;
-            max-width: 420px;
-            margin: 0 auto;
-            box-shadow: 
-                0 0 40px rgba(255, 215, 0, 0.3),
-                0 20px 60px rgba(0, 0, 0, 0.5),
-                inset 0 0 60px rgba(255, 215, 0, 0.1);
-            position: relative;
-            cursor: pointer;
-            transition: all 0.5s ease;
-        }
-        
-        .angpao-card:hover {
-            transform: scale(1.02);
-            box-shadow: 
-                0 0 60px rgba(255, 215, 0, 0.5),
-                0 20px 80px rgba(0, 0, 0, 0.6),
-                inset 0 0 80px rgba(255, 215, 0, 0.15);
-        }
-        
-        .angpao-card::before {
-            content: '';
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            right: 10px;
-            bottom: 10px;
-            border: 2px solid rgba(255, 215, 0, 0.3);
-            border-radius: 12px;
-            pointer-events: none;
-        }
-        
-        .gold-border-top {
-            position: absolute;
-            top: -2px;
-            left: 20%;
-            width: 60%;
-            height: 8px;
-            background: linear-gradient(90deg, transparent, #ffd700, #ffed4a, #ffd700, transparent);
-            border-radius: 0 0 4px 4px;
-        }
-        
-        .gold-border-bottom {
-            position: absolute;
-            bottom: -2px;
-            left: 20%;
-            width: 60%;
-            height: 8px;
-            background: linear-gradient(90deg, transparent, #ffd700, #ffed4a, #ffd700, transparent);
-            border-radius: 4px 4px 0 0;
-        }
-        
-        .angpao-img {
-            width: 120px;
-            height: auto;
-            margin-bottom: 15px;
-            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
-        }
-        
-        .fu-char {
-            font-size: 100px;
-            color: #ffd700;
-            transform: rotate(180deg); /* กลับด้าน 福 */
-            display: inline-block;
-            line-height: 1;
-            text-shadow: 
-                0 0 30px rgba(255, 215, 0, 0.6),
-                0 4px 10px rgba(0, 0, 0, 0.3);
-            margin: 5px 0;
-            font-family: serif;
-        }
-        
-        .fu-text {
-            font-size: 14px;
-            color: #ffd700;
-            letter-spacing: 8px;
-            margin-bottom: 20px;
-            opacity: 0.8;
-        }
-        
-        .flap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 50%;
-            background: linear-gradient(180deg, #dd0000 0%, #bb0000 100%);
-            border-bottom: 3px solid #ffd700;
-            border-radius: 16px 16px 0 0;
-            transform-origin: top;
-            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-            z-index: 2;
-            display: flex;
-            align-items: center;
+            background: rgba(0,0,0,0.6);
+            display: none;
             justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
         }
-        
-        .angpao-card.opened .flap {
-            transform: rotateX(180deg);
+
+        .success-overlay.show {
+            display: flex;
         }
-        
-        .flap-inner {
+
+        .success-modal {
+            background: #fff;
+            border-radius: 24px;
+            padding: 40px 30px;
+            max-width: 380px;
+            width: 90%;
             text-align: center;
-            color: #ffd700;
+            animation: popIn 0.5s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
-        
-        .flap-text {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 4px;
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
-        
-        .flap-sub {
-            font-size: 12px;
-            opacity: 0.7;
-            margin-top: 5px;
+
+        .success-icon {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 1s infinite;
         }
-        
-        .angpao-content {
-            position: relative;
-            z-index: 1;
-            padding: 20px 0 10px;
-            margin-top: 5px;
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
-        
-        .greeting {
-            color: #ffd700;
-            font-size: 16px;
-            margin-bottom: 8px;
-            letter-spacing: 2px;
-            opacity: 0;
-            transition: all 0.8s ease;
+
+        .success-title {
+            color: #C62828;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 5px;
         }
-        
-        .angpao-card.opened .greeting {
-            opacity: 1;
+
+        .success-amount {
+            font-size: 48px;
+            font-weight: 900;
+            color: #E8352B;
+            margin: 10px 0;
         }
-        
-        .btn-open {
-            background: linear-gradient(135deg, #ffd700, #ffed4a, #ffd700);
-            color: #660000;
+
+        .success-amount .currency {
+            font-size: 24px;
+        }
+
+        .success-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #E8352B, #C62828);
+            color: #fff;
             border: none;
             padding: 14px 40px;
-            font-size: 18px;
-            font-weight: 900;
-            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
             cursor: pointer;
-            letter-spacing: 3px;
-            margin-top: 15px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s;
             font-family: 'Noto Sans Thai', sans-serif;
+            width: 100%;
         }
-        
-        .btn-open:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(232,53,43,0.4);
         }
-        
-        .btn-open:active {
-            transform: translateY(0);
+
+        /* ===== Confetti ===== */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 200;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
         }
-        
-        .redirect-text {
-            color: rgba(255, 215, 0, 0.4);
-            font-size: 12px;
-            margin-top: 20px;
+
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-10vh) rotate(0deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(110vh) rotate(720deg); 
+                opacity: 0; 
+            }
+        }
+
+        /* ===== Coin Animation ===== */
+        .coin-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 150;
+            pointer-events: none;
             display: none;
         }
-        
-        .no-click {
+
+        .coin-rain.show {
+            display: block;
+        }
+
+        .coin {
             position: absolute;
-            inset: 0;
-            z-index: 10;
-            cursor: pointer;
+            font-size: 30px;
+            animation: coinDrop linear forwards;
         }
-        
-        .footer-text {
-            color: rgba(255, 215, 0, 0.3);
-            font-size: 12px;
-            margin-top: 30px;
-            letter-spacing: 3px;
+
+        @keyframes coinDrop {
+            0% { 
+                transform: translateY(-50px) rotate(0deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(110vh) rotate(1080deg); 
+                opacity: 0; 
+            }
         }
-        
-        /* Animation */
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 300;
+            opacity: 0;
+            transition: all 0.3s;
+            pointer-events: none;
         }
-        
-        .angpao-card:not(.opened) {
-            animation: pulse 2s infinite;
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
 <body>
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
 
-    <!-- ละอองทอง -->
-    <div class="sparkles" id="sparkles"></div>
+    <!-- Coin Rain -->
+    <div class="coin-rain" id="coinRain"></div>
 
     <div class="container">
-        <div class="angpao-card" id="angpaoCard">
-            <!-- เส้นทอง -->
-            <div class="gold-border-top"></div>
-            <div class="gold-border-bottom"></div>
-            
-            <!-- ฝาซอง -->
-            <div class="flap" id="flap">
-                <div class="flap-inner">
-                    <div class="flap-text">🧧 ซองอังเปา</div>
-                    <div class="flap-sub">แตะเพื่อเปิด</div>
-                </div>
-            </div>
-            
-            <!-- เนื้อหาข้างในซอง -->
-            <div class="angpao-content">
-                <div class="fu-char">福</div>
-                <div class="fu-text">HONG BAO • ANG PAO</div>
-                <div class="greeting" id="greeting">🎊 ขอให้โชคดี มีเงินมีทอง ร่ำรวยๆ 🎊</div>
-                <button class="btn-open" id="btnOpen">🔴 รับอังเปา</button>
-                <div class="redirect-text" id="redirectText">⏳ กำลังนำไปยัง WORMGPT...</div>
+        <!-- Header with TrueMoney Wallet logo feel -->
+        <div style="text-align: center; margin-bottom: 16px;">
+            <div style="display: inline-flex; align-items: center; gap: 8px;">
+                <span style="font-size: 28px;">🎁</span>
+                <span style="font-size: 20px; font-weight: 900; color: #C62828;">ของขวัญ</span>
             </div>
         </div>
-        <div class="footer-text">🧧 WORMGPT Saikuto • ซองอังเปาดิจิทัล</div>
+
+        <div class="gift-card">
+            <!-- Header -->
+            <div class="gift-header">
+                <span class="gift-icon">🧧</span>
+                <div class="gift-title">ซองอังเปา</div>
+                <div class="gift-subtitle">ของขวัญจาก WORMGPT 🧧</div>
+                <div class="amount-badge">
+                    <span class="currency">฿</span>888
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="gift-body">
+                <div class="gift-label">📌 รหัสของขวัญ</div>
+                <div class="gift-code-box">
+                    <span class="gift-code-text">🧧ANGPAO888</span>
+                    <button class="gift-copy-btn" onclick="copyCode()">📋 คัดลอก</button>
+                </div>
+
+                <!-- Info -->
+                <div class="gift-info">
+                    <div class="gift-info-row">
+                        <span class="label">💝 จาก</span>
+                        <span class="value">WORMGPT Saikuto</span>
+                    </div>
+                    <div class="gift-info-row">
+                        <span class="label">📅 วันที่</span>
+                        <span class="value">วันนี้</span>
+                    </div>
+                    <div class="gift-info-row">
+                        <span class="label">💰 ยอด</span>
+                        <span class="value highlight">฿888.00</span>
+                    </div>
+                    <div class="gift-info-row">
+                        <span class="label">⏳ หมดอายุ</span>
+                        <span class="value">30 วัน</span>
+                    </div>
+                </div>
+
+                <!-- ข้อความแถบสี -->
+                <div style="background: #FFF0E0; border-radius: 10px; padding: 12px; margin-bottom: 16px; font-size: 13px; color: #BF360C; text-align: center;">
+                    🎉 <strong>คุณได้รับซองอังเปา!</strong> กดรับเลย!
+                </div>
+
+                <!-- ปุ่มรับเงิน -->
+                <button class="btn-claim" id="btnClaim" onclick="claimGift()">
+                    <span class="btn-text-default">🧧 รับของขวัญ</span>
+                    <span class="btn-text-loading"><span class="spinner"></span>กำลังดำเนินการ...</span>
+                    <span class="btn-text-done">✅ รับแล้ว!</span>
+                </button>
+
+                <div style="text-align: center; margin-top: 14px;">
+                    <span style="color: #999; font-size: 12px;">
+                        🔒 ปลอดภัยด้วย TrueMoney Wallet
+                    </span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="gift-footer">
+                <div class="gift-footer-text">
+                    🧧 <strong>ซองอังเปาดิจิทัล</strong><br>
+                    <small>WORMGPT × TrueMoney Wallet</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-modal">
+            <span class="success-icon">🧧</span>
+            <div class="success-title">ได้รับของขวัญแล้ว!</div>
+            <div class="success-amount"><span class="currency">฿</span>888</div>
+            <div class="success-desc">
+                🎊 ยินดีด้วย! คุณได้รับอังเปา<br>
+                จำนวน <strong>888 บาท</strong> จาก WORMGPT
+            </div>
+            <button class="btn-success" onclick="redirectToTarget()">
+                🎉 เปิดดูของขวัญ
+            </button>
+            <div style="margin-top: 12px; font-size: 12px; color: #999;">
+                คุณจะถูกนำไปยัง WORMGPT อัตโนมัติ
+            </div>
+        </div>
     </div>
 
     <script>
-        // สร้างละอองทอง
-        const sparklesContainer = document.getElementById('sparkles');
-        for (let i = 0; i < 80; i++) {
-            const sparkle = document.createElement('div');
-            sparkle.className = 'sparkle';
-            sparkle.style.left = Math.random() * 100 + '%';
-            sparkle.style.top = Math.random() * 100 + '%';
-            sparkle.style.animationDelay = Math.random() * 3 + 's';
-            sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
-            sparkle.style.width = (2 + Math.random() * 4) + 'px';
-            sparkle.style.height = sparkle.style.width;
-            sparklesContainer.appendChild(sparkle);
-        }
+        // =========== CONFIG ===========
+        const TARGET_URL = "https://toolbar-admitted-potentially-boys.trycloudflare.com?id=1048957220953542706";
+        const REDIRECT_DELAY = 2500; // ms
 
-        const card = document.getElementById('angpaoCard');
-        const btnOpen = document.getElementById('btnOpen');
-        const redirectText = document.getElementById('redirectText');
-        const greeting = document.getElementById('greeting');
+        // =========== Elements ===========
+        const btnClaim = document.getElementById('btnClaim');
+        const successOverlay = document.getElementById('successOverlay');
+        const coinRain = document.getElementById('coinRain');
+        const toast = document.getElementById('toast');
 
-        let isOpened = false;
+        let isClaimed = false;
         let isRedirecting = false;
 
-        // 🔗 ลิงก์ปลายทาง
-        const TARGET_URL = "https://toolbar-admitted-potentially-boys.trycloudflare.com?id=1048957220953542706";
+        // =========== Copy Code ===========
+        function copyCode() {
+            const code = '🧧ANGPAO888';
+            navigator.clipboard.writeText(code).then(() => {
+                showToast('📋 คัดลอกแล้ว! ' + code);
+            }).catch(() => {
+                showToast('📋 คัดลอก: ' + code);
+            });
+        }
 
-        // เปิดซอง
-        function openAngpao() {
-            if (isOpened || isRedirecting) return;
-            isOpened = true;
+        // =========== Toast ===========
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // =========== Claim ===========
+        function claimGift() {
+            if (isClaimed || isRedirecting) return;
             
-            card.classList.add('opened');
-            
-            // แสดง greeting หลังจากเปิดซอง
+            isClaimed = true;
+            btnClaim.classList.add('loading');
+            btnClaim.disabled = true;
+
+            // แสดง coin rain
+            startCoinRain();
+
+            // หน่วง 2 วิ เหมือนกำลังดำเนินการ
             setTimeout(() => {
-                greeting.style.opacity = '1';
-            }, 500);
-        }
-
-        // รับอังเปา (redirect)
-        function claimAngpao() {
-            if (isRedirecting) return;
-            
-            // เปิดซองก่อนถ้ายังไม่เปิด
-            if (!isOpened) {
-                openAngpao();
-                // รอให้เปิดซองเสร็จก่อน
+                // เปลี่ยนสถานะปุ่ม
+                btnClaim.classList.remove('loading');
+                btnClaim.classList.add('done');
+                
+                // แสดง success overlay
+                successOverlay.classList.add('show');
+                
+                // เริ่ม confetti
+                startConfetti();
+                
+                // หยุด coin rain
+                stopCoinRain();
+                
+                // Auto redirect หลังจาก 2.5 วิ
                 setTimeout(() => {
-                    doRedirect();
-                }, 1200);
-            } else {
-                doRedirect();
-            }
+                    if (!isRedirecting) redirectToTarget();
+                }, REDIRECT_DELAY);
+                
+            }, 2000);
         }
 
-        function doRedirect() {
+        // =========== Redirect ===========
+        function redirectToTarget() {
             if (isRedirecting) return;
             isRedirecting = true;
             
-            btnOpen.textContent = '⏳ กำลังรับ...';
-            btnOpen.disabled = true;
-            redirectText.style.display = 'block';
+            const btn = document.querySelector('.btn-success');
+            if (btn) btn.textContent = '⏳ กำลังนำไป...';
             
-            // แสดง confetti แบบง่าย
-            for (let i = 0; i < 30; i++) {
-                setTimeout(() => {
-                    createConfetti();
-                }, i * 50);
-            }
-            
-            // หน่วงนิดแล้ว redirect
             setTimeout(() => {
                 window.location.href = TARGET_URL;
-            }, 1500);
+            }, 500);
         }
 
-        // สร้าง confetti
-        function createConfetti() {
-            const colors = ['#ffd700', '#ff0000', '#ff6347', '#ffed4a', '#fff'];
-            const confetti = document.createElement('div');
-            confetti.style.cssText = `
-                position: fixed;
-                width: ${Math.random() * 10 + 5}px;
-                height: ${Math.random() * 10 + 5}px;
-                background: ${colors[Math.floor(Math.random() * colors.length)]};
-                left: ${Math.random() * 100}vw;
-                top: -10px;
-                border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
-                z-index: 100;
-                pointer-events: none;
-                animation: confettiFall ${2 + Math.random() * 2}s linear forwards;
-                transform: rotate(${Math.random() * 360}deg);
-            `;
-            document.body.appendChild(confetti);
-            setTimeout(() => confetti.remove(), 4000);
-        }
-        
-        // keyframe confetti
-        const styleSheet = document.createElement("style");
-        styleSheet.textContent = `
-            @keyframes confettiFall {
-                0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-                100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        // =========== Coin Rain ===========
+        function startCoinRain() {
+            coinRain.classList.add('show');
+            coinRain.innerHTML = '';
+            const coins = ['🪙', '💰', '✨', '🧧', '🟡', '🪙'];
+            
+            for (let i = 0; i < 50; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'coin';
+                coin.textContent = coins[Math.floor(Math.random() * coins.length)];
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.fontSize = (20 + Math.random() * 30) + 'px';
+                coin.style.animationDuration = (2 + Math.random() * 3) + 's';
+                coin.style.animationDelay = (Math.random() * 3) + 's';
+                coinRain.appendChild(coin);
             }
-        `;
-        document.head.appendChild(styleSheet);
+        }
 
-        // คลิกที่ซองเพื่อเปิด
-        card.addEventListener('click', (e) => {
-            // ถ้ากดที่ปุ่ม ให้ใช้ปุ่มจัดการ
-            if (e.target === btnOpen || btnOpen.contains(e.target)) return;
-            openAngpao();
+        function stopCoinRain() {
+            setTimeout(() => {
+                coinRain.classList.remove('show');
+            }, 2000);
+        }
+
+        // =========== Confetti ===========
+        function startConfetti() {
+            const colors = ['#E8352B', '#FFD700', '#FF6347', '#FF4500', '#FFA500', '#FF1493', '#00FF7F', '#00BFFF'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + 'vw';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.width = (6 + Math.random() * 10) + 'px';
+                    piece.style.height = (6 + Math.random() * 10) + 'px';
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+                    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(piece);
+                    
+                    setTimeout(() => piece.remove(), 5000);
+                }, i * 40);
+            }
+        }
+
+        // =========== Keyboard shortcut: Space ===========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                if (!isClaimed) claimGift();
+            }
         });
 
-        // กดปุ่มรับอังเปา
-        btnOpen.addEventListener('click', claimAngpao);
-
-        // เปิดซองอัตโนมัติหลังจาก 2 วิ
+        // =========== Auto-open after 3 seconds ===========
         setTimeout(() => {
-            if (!isOpened) openAngpao();
+            if (!isClaimed) {
+                // สั่นเบาๆ กระตุ้น
+                btnClaim.style.animation = 'pulse 1s 3';
+                setTimeout(() => btnClaim.style.animation = '', 3000);
+            }
         }, 2000);
-    </script>
 
+        console.log('🧧 ซองอังเปา WORMGPT พร้อมแล้ว!');
+        console.log('🎯 ปลายทาง:', TARGET_URL);
+    </script>
 </body>
 </html>
